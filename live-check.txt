@@ -1,0 +1,31 @@
+
+> tokncap@0.2.1 check:live
+> tsx scripts/check-live.ts
+
+OK   tokens: 390, rejected 0, BCH/USD 182.81
+     no decimals 27, no name 1, no icon 36
+┌─────────┬────────┬────────────────┬────────┬────────┐
+│ (index) │ symbol │ priceUsd       │ tvlUsd │ chg24h │
+├─────────┼────────┼────────────────┼────────┼────────┤
+│ 0       │ 'RES'  │ 1.23061975309  │ 336144 │ 0.14   │
+│ 1       │ 'PUSD' │ 1.003041607605 │ 178930 │ 0.53   │
+│ 2       │ 'NWB'  │ 0.000140299695 │ 138953 │ -0.91  │
+│ 3       │ 'OLA'  │ 0.000094925333 │ 41730  │ -0.91  │
+│ 4       │ 'LIFT' │ 0.009235917177 │ 33190  │ -0.85  │
+└─────────┴────────┴────────────────┴────────┴────────┘
+OK   candles 12h: 48 candles, 20 with no trades (213 ms)
+OK   candles 24h: 96 candles, 50 with no trades (521 ms)
+OK   candles 3d: 72 candles, 3 with no trades (574 ms)
+OK   candles 7d: 168 candles, 28 with no trades (645 ms)
+OK   candles 1y: 77 candles, 0 with no trades (307 ms)
+OK   candles max: 459 candles, 39 with no trades (1046 ms)
+OK   24h volume, all tokens: 390/390 (14722 ms)
+OK   change 3d, all tokens: 355 values, 355 in USD, 2 failed (15619 ms)
+OK   change max, all tokens: 362 values, 166 in USD, 1 failed (22861 ms)
+OK   BCH/USD 1d ago: 184.75 at 2026-12-22T23:57:48.000Z (371 ms)
+OK   BCH/USD 30d ago: 199.86 at 2026-11-23T23:53:59.000Z (363 ms)
+OK   BCH/USD 180d ago: 196.58 at 2026-06-27T00:00:01.000Z (506 ms)
+OK   BCH/USD 365d ago: 569.18 at 2025-12-23T23:57:31.000Z (516 ms)
+FAIL BCH/USD 730d ago: Oracle: no BCH/USD price
+INFO bchexplorer: The operation was aborted due to timeout
+OK   Guanaco: 34 tokens (1126 ms)

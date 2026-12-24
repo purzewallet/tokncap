@@ -1,0 +1,34 @@
+{
+  "appName": "ToknCap",
+  "defaultTheme": "dark",
+  "defaultCurrency": "USD",
+  "refreshIntervalSeconds": 30,
+  "defaultSort": "tvl",
+  "defaultSortDirection": "desc",
+  "defaultTimeframe": "24h",
+  "timeframes": ["12h", "24h", "3d", "7d", "1y", "max"],
+  "showHiddenTokens": false,
+  "hiddenTokens": ["41b596d732634f7acac6f63c3064b82e1356e09f5b0a83759fb989dc93a2b35f"],
+  "featuredTokens": [],
+  "minTVL": 0,
+  "tokensPerPage": 50,
+  "enableChart": true,
+  "enableSearch": true,
+  "demoMode": false,
+  "chartLibrary": "lightweight-charts",
+  "ipfsGateway": "https://ipfs.io/ipfs/",
+  "colors": {
+    "dark": {
+      "background": "#0A0A0F", "surface": "#12101C", "card": "#1A1728",
+      "primary": "#A855F7", "secondary": "#7C3AED", "accent": "#C084FC",
+      "text": "#FFFFFF", "textMuted": "#9CA3AF",
+      "up": "#22C55E", "down": "#EF4444", "border": "#2E2A45"
+    },
+    "light": {
+      "background": "#F8F7FF", "surface": "#FFFFFF", "card": "#FFFFFF",
+      "primary": "#7C3AED", "secondary": "#A855F7", "accent": "#9333EA",
+      "text": "#0A0A0F", "textMuted": "#6B7280",
+      "up": "#16A34A", "down": "#DC2626", "border": "#E5E7EB"
+    }
+  }
+}
