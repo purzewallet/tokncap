@@ -198,6 +198,12 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
         ))}
       </dl>
 
+      {!embed && (
+        <a href={`https://purze.pages.dev/?swap=${id}`} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
+          Swap in Purze
+        </a>
+      )}
+
       {!embed && <TokenInfo token={token} />}
 
       {!embed && <Transactions key={token.id} id={token.id} />}
