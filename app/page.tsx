@@ -10,19 +10,21 @@ import TimeframeTabs from "../components/TimeframeTabs";
 import TokenCards from "../components/TokenCard";
 import TokenTable from "../components/TokenTable";
 import { loadMarket } from "../lib/api/merge";
+import { changeStats, volumeStats } from "../lib/stats";
 import { buildRows, filterRows, sortRows, type SortDirection, type SortKey } from "../lib/view";
-import type { Change, Currency, Timeframe } from "../types";
+import type { Currency, Timeframe } from "../types";
 
-interface Stats<T> {
-  value?: { values: Record<string, T>; failed: number; requested: number };
-  stale?: boolean;
-}
-
-async function getStats<T>(query: string): Promise<Stats<T>> {
-  const res = await fetch(`/api/stats?${query}`);
-  const body = await res.json().catch(() => null);
-  if (!res.ok || !body?.value) throw new Error(body?.error ?? `HTTP ${res.status}`);
-  return body;
+/** Computed in the browser: one request per token is far over a Cloudflare Function's limit. */
+async function getStats(ipfsGateway: string, timeframe?: Timeframe) {
+  const market = await loadMarket(ipfsGateway);
+  const stats = timeframe
+    ? await changeStats(market.tokens, timeframe, market.rate?.usd ?? null)
+    : await volumeStats(market.tokens);
+  // Do not replace good data with a mostly failed run.
+  if (stats.requested > 0 && stats.failed > stats.requested / 2) {
+    throw new Error(`Cauldron: ${stats.failed} of ${stats.requested} requests failed`);
+  }
+  return { value: stats };
 }
 
 export default function Page() {
@@ -45,14 +47,20 @@ export default function Page() {
   });
   const volume = useQuery({
     queryKey: ["volume"],
-    queryFn: () => getStats<number | null>("metric=volume"),
+    queryFn: async () => {
+      const { value } = await getStats(config.ipfsGateway);
+      return { value: value as Awaited<ReturnType<typeof volumeStats>> };
+    },
     refetchInterval: 300_000,
     staleTime: 300_000,
   });
   const needsStats = timeframe !== "24h" && timeframe !== "7d";
   const changes = useQuery({
     queryKey: ["change", timeframe],
-    queryFn: () => getStats<Change | null>(`metric=change&timeframe=${timeframe}`),
+    queryFn: async () => {
+      const { value } = await getStats(config.ipfsGateway, timeframe);
+      return { value: value as Awaited<ReturnType<typeof changeStats>> };
+    },
     enabled: needsStats,
     refetchInterval: 300_000,
     staleTime: 300_000,
