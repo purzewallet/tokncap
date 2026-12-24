@@ -23,6 +23,11 @@
     { "id": "blockchair", "name": "Blockchair", "txUrl": "https://blockchair.com/bitcoin-cash/transaction/{txid}" },
     { "id": "3xpl", "name": "3xpl", "txUrl": "https://3xpl.com/bitcoin-cash/transaction/{txid}" }
   ],
+  "repoUrl": "https://github.com/purzewallet/tokncap",
+  "donation": {
+    "bchAddress": "bitcoincash:qzpqd03t44jxhurupha9s2px0pv0ztpgcgardzcfkm",
+    "tokenAddress": "bitcoincash:zzpqd03t44jxhurupha9s2px0pv0ztpgcg6f7uk0fg"
+  },
   "ipfsGateway": "https://ipfs.filebase.io/ipfs/",
   "colors": {
     "dark": {

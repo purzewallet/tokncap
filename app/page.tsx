@@ -125,7 +125,7 @@ export default function Page() {
         nextAt={market.dataUpdatedAt ? market.dataUpdatedAt + interval : null}
         stale={stale}
       />
-      <main className="mx-auto max-w-7xl space-y-3 p-4">
+      <main className="mx-auto max-w-7xl space-y-2 p-2 md:space-y-3 md:p-4">
         {config.demoMode && <ErrorBanner message="demoMode is not available yet. This is live data." />}
         {problems.length > 0 && <ErrorBanner message={`config.json: ${problems.join("; ")}`} />}
         {(market.isError || source?.cauldron.error) && (
@@ -140,15 +140,8 @@ export default function Page() {
           <TimeframeTabs options={config.timeframes as Timeframe[]} value={timeframe} onChange={reset(setTimeframe)} />
           {needsStats && changes.isLoading && <span className="text-textMuted">Calculating {timeframe} change…</span>}
           {failed && <span className="text-textMuted">Some values could not be loaded.</span>}
-          <label className="ml-auto flex items-center gap-1 text-textMuted">
-            Min TVL $
-            <input type="number" min={0} value={minTvl || ""} placeholder="0" onChange={(e) => reset(setMinTvl)(Math.max(0, Number(e.target.value)))} className="w-24 rounded-lg border border-border bg-card p-1.5 text-text" />
-          </label>
-          <button onClick={() => reset(setFeaturedOnly)(!featuredOnly)} aria-pressed={featuredOnly} className={`flex items-center gap-1 rounded-lg border px-3 py-1.5 ${featuredOnly ? "border-primary text-primary" : "border-border"}`}>
-            <FontAwesomeIcon icon={faStar} /> Featured
-          </button>
-          <div className="flex gap-1 md:hidden">
-            <select value={sort} onChange={(e) => onSort(e.target.value as SortKey)} aria-label="Sort by" className="rounded-lg border border-border bg-card p-1.5">
+          <div className="flex w-full items-center gap-2 md:ml-auto md:w-auto">
+            <select value={sort} onChange={(e) => onSort(e.target.value as SortKey)} aria-label="Sort by" className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 text-base md:hidden">
               <option value="tvl">TVL</option>
               <option value="price">Price</option>
               <option value="name">Name</option>
@@ -156,8 +149,13 @@ export default function Page() {
               <option value="volume">Volume</option>
               <option value="marketCap">Market cap</option>
             </select>
-            <button onClick={() => onSort(sort)} aria-label={`Sort ${direction === "asc" ? "ascending" : "descending"}`} className="flex items-center gap-1 rounded-lg border border-border px-2">
-              <FontAwesomeIcon icon={direction === "asc" ? faArrowUpShortWide : faArrowDownWideShort} /> {direction}
+            <button onClick={() => onSort(sort)} aria-label={`Sort ${direction === "asc" ? "ascending" : "descending"}`} className="h-10 w-10 shrink-0 rounded-lg border border-border md:hidden">
+              <FontAwesomeIcon icon={direction === "asc" ? faArrowUpShortWide : faArrowDownWideShort} />
+            </button>
+            <input type="number" inputMode="numeric" min={0} value={minTvl || ""} placeholder="Min TVL $" aria-label="Minimum TVL in USD" onChange={(e) => reset(setMinTvl)(Math.max(0, Number(e.target.value)))} className="h-10 w-28 shrink-0 rounded-lg border border-border bg-card px-2 text-base text-text md:text-sm" />
+            <button onClick={() => reset(setFeaturedOnly)(!featuredOnly)} aria-pressed={featuredOnly} aria-label="Featured only" className={`flex h-10 min-w-10 shrink-0 items-center justify-center gap-1 rounded-lg border md:px-3 ${featuredOnly ? "border-primary text-primary" : "border-border"}`}>
+              <FontAwesomeIcon icon={faStar} />
+              <span className="hidden md:inline">Featured</span>
             </button>
           </div>
         </div>
@@ -171,9 +169,9 @@ export default function Page() {
             <TokenTable {...list} sort={sort} direction={direction} onSort={onSort} />
             <TokenCards {...list} />
             <nav className="flex items-center justify-between text-sm">
-              <button disabled={current === 1} onClick={() => setPage(current - 1)} className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40">Previous</button>
+              <button disabled={current === 1} onClick={() => setPage(current - 1)} className="h-10 rounded-lg border border-border px-4 disabled:opacity-40">Previous</button>
               <span className="text-textMuted">Page {current} of {pages} · {rows.length} tokens</span>
-              <button disabled={current === pages} onClick={() => setPage(current + 1)} className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40">Next</button>
+              <button disabled={current === pages} onClick={() => setPage(current + 1)} className="h-10 rounded-lg border border-border px-4 disabled:opacity-40">Next</button>
             </nav>
           </>
         )}

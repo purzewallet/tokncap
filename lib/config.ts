@@ -1,4 +1,5 @@
 import type { Currency, Timeframe } from "../types";
+import { isCashAddress } from "./cashaddr";
 import { categoryId, isObject } from "./validate";
 import defaults from "../public/config.json";
 
@@ -39,6 +40,8 @@ export function parseConfig(raw: unknown): { config: AppConfig; problems: string
       Array.isArray(v) &&
       v.length > 0 &&
       v.every((e) => isObject(e) && typeof e.id === "string" && typeof e.name === "string" && typeof e.txUrl === "string" && e.txUrl.startsWith("https://") && e.txUrl.includes("{txid}")),
+    repoUrl: (v) => typeof v === "string" && v.startsWith("https://"),
+    donation: (v) => isObject(v) && isCashAddress(v.bchAddress) && isCashAddress(v.tokenAddress),
     ipfsGateway: (v) => typeof v === "string" && v.startsWith("https://"),
   };
   for (const [key, valid] of Object.entries(rules)) {

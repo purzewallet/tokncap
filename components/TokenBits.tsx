@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { fetchCandles } from "../lib/api/cauldron";
 import { formatPercent, shortId } from "../lib/format";
 import { iconSources } from "../lib/ipfs";
+import VerifiedBadge from "./VerifiedBadge";
 import { useConfig } from "./Providers";
 import type { Timeframe, Token } from "../types";
 
@@ -33,6 +34,7 @@ export function TokenName({ token }: { token: Token }) {
       <span className="min-w-0 text-left">
         <span className="block max-w-[12rem] truncate font-semibold" title="Metadata: BCMR registry via Cauldron indexer">
           {token.name ?? "Unnamed token"}
+          <VerifiedBadge id={token.id} />
         </span>
         <span className="block text-xs text-textMuted" title={token.id}>
           {token.symbol ?? "?"} · {shortId(token.id)}
@@ -89,7 +91,7 @@ async function limited<T>(task: () => Promise<T>): Promise<T> {
 }
 
 /** 7d uses the list's series; other timeframes load candles when scrolled into view. */
-export function Sparkline({ token, timeframe, change }: { token: Token; timeframe: Timeframe; change: number | null }) {
+export function Sparkline({ token, timeframe, change, small = false }: { token: Token; timeframe: Timeframe; change: number | null; small?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -121,13 +123,13 @@ export function Sparkline({ token, timeframe, change }: { token: Token; timefram
       .map((v, i) => `${(i / (points.length - 1)) * 100},${span ? 28 - ((v - min) / span) * 26 : 15}`)
       .join(" ");
     content = (
-      <svg viewBox="0 0 100 30" preserveAspectRatio="none" className={`h-8 w-24 ${!change ? "text-textMuted" : change > 0 ? "text-up" : "text-down"}`} role="img" aria-label={`${timeframe} price trend in BCH`}>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" className={`h-8 w-full ${!change ? "text-textMuted" : change > 0 ? "text-up" : "text-down"}`} role="img" aria-label={`${timeframe} price trend in BCH`}>
         <polyline points={path} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>
     );
   }
   return (
-    <span ref={ref} className="inline-flex h-8 w-24 items-center justify-center" title="Price in BCH, from Cauldron">
+    <span ref={ref} className={`inline-flex h-8 shrink-0 items-center justify-center ${small ? "w-14" : "w-24"}`} title="Price in BCH, from Cauldron">
       {content}
     </span>
   );

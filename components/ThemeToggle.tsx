@@ -7,7 +7,7 @@ import { useTheme } from "../context/ThemeContext";
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme();
   return (
-    <button onClick={toggle} aria-label="Toggle theme" className="rounded-lg border border-border p-2">
+    <button onClick={toggle} aria-label="Toggle theme" className="h-10 w-10 shrink-0 rounded-lg border border-border">
       {theme === "dark" ? <FontAwesomeIcon icon={faSun} fixedWidth /> : <FontAwesomeIcon icon={faMoon} fixedWidth />}
     </button>
   );

@@ -6,3 +6,19 @@ body {
   background: var(--background);
   color: var(--text);
 }
+
+/* Donation sheet: pinned to the bottom on phones, centred on larger screens. */
+dialog.sheet {
+  width: 100%;
+  max-width: 28rem;
+  max-height: 92dvh;
+  padding: 0;
+  margin: auto auto 0;
+}
+@media (min-width: 768px) {
+  dialog.sheet { margin: auto; }
+}
+dialog.sheet::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(6px);
+}
