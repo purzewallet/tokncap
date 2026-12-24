@@ -33,6 +33,7 @@ Mobile-first market data for Bitcoin Cash CashTokens traded on [Cauldron](https:
 | `theme` | `dark`, `light` | visitor’s saved choice, else config |
 | `currency` | `USD`, `BCH` | config |
 | `tf` | `12h`, `24h`, `3d`, `7d`, `1y`, `max` | config |
+| `info` | `1` adds token details to the embed (use a taller frame) | off |
 
 The same parameters work on the shareable page, `/token?id=CATEGORY_ID`.
 

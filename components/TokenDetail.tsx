@@ -37,6 +37,8 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
     (config.timeframes as string[]).includes(params.get("tf") ?? "") ? (params.get("tf") as Timeframe) : config.defaultTimeframe,
   );
   const [copied, setCopied] = useState("");
+  // The full page always shows details; an embed opts in with ?info=1 so existing embeds keep their size.
+  const details = !embed || params.get("info") === "1";
   const [step, setStep] = useState(0); // candle size in seconds, 0 = automatic
 
   const every = config.refreshIntervalSeconds * 1000;
@@ -75,7 +77,7 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
     ["TVL", formatAmount(currency === "USD" ? token.tvlUsd : token.tvlBch, currency), faLock],
     ["24h vol", formatAmount(vol === null || currency === "BCH" ? vol : rate === null ? null : vol * rate, currency), faChartColumn],
   ];
-  if (!embed) {
+  if (details) {
     stats.push(
       ["First pool", token.firstPoolAt ? new Date(token.firstPoolAt * 1000).toLocaleDateString() : "N/A", faCalendarDay],
       ["Decimals", String(token.decimals ?? "N/A"), faHashtag],
@@ -186,7 +188,7 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
         </figure>
       )}
 
-      <dl className={`grid gap-1 rounded-xl border border-border bg-card p-2 text-xs ${embed ? "grid-cols-2" : "grid-cols-4"}`}>
+      <dl className={`grid gap-1 rounded-xl border border-border bg-card p-2 text-xs ${embed && !details ? "grid-cols-2" : "grid-cols-4"}`}>
         {stats.map(([label, value, icon]) => (
           <div key={label} className="min-w-0">
             <dt className="truncate text-[11px] text-textMuted">
@@ -204,7 +206,7 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
         </a>
       )}
 
-      {!embed && <TokenInfo token={token} />}
+      {details && <TokenInfo token={token} />}
 
       {!embed && <Transactions key={token.id} id={token.id} />}
 
