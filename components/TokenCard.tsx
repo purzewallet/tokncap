@@ -13,8 +13,8 @@ export default function TokenCards({ rows, firstRank, currency, timeframe, volum
             <span className="w-5 shrink-0 text-xs text-textMuted">{firstRank + i}</span>
             <Logo token={r.token} size={36} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold">
-                {r.token.symbol ?? r.token.name ?? "?"}
+              <span className="flex items-center text-sm font-semibold">
+                <span className="truncate">{r.token.symbol ?? r.token.name ?? "?"}</span>
                 <VerifiedBadge id={r.token.id} />
               </span>
               <span className="block truncate text-xs text-textMuted">{r.token.name ?? "Unnamed token"}</span>

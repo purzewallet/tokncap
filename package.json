@@ -13,7 +13,8 @@
     "test": "tsx --test tests/*.test.ts",
     "check:live": "tsx scripts/check-live.ts",
     "candidates": "tsx scripts/verified.ts",
-    "verify": "tsx scripts/verified.ts"
+    "verify": "tsx scripts/verified.ts",
+    "update:verified": "node scripts/update-verified-tokens.mjs"
   },
   "dependencies": {
     "next": "^14.2.0",

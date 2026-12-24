@@ -96,7 +96,7 @@ Edit `public/config.json`. Invalid values are reported and replaced with default
 **Running a fork?** Change `donation`, `repoUrl` and `explorers` to your own.
 
 ## Verified tokens
-A check mark means the ToknCap maintainers added the token’s category ID to `public/verified-tokens.json`. It is not an endorsement or investment advice.
+A token shows **✓ Verified** when its category ID is in `public/verified-tokens.json`, and ⚠️ otherwise. Run `npm run update:verified` to rebuild the list: a listed token is verified when it is not in Cauldron’s BCMR-only list (`https://indexer.riften.net/bcmr/tokens`). Then commit and redeploy. It is not an endorsement or investment advice.
 
 ### Get your token listed
 Open an issue, or a pull request that adds one entry:
@@ -109,7 +109,8 @@ In the pull request, link proof that you control the token, such as a post on th
 ### For maintainers
 ```bash
 npm run candidates              # writes candidates.json from the live list
-npm run verify -- ID1 ID2       # adds approved tokens to the verified list
+npm run update:verified         # rebuilds the verified list (replaces BCMR-only entries)
+npm run verify -- ID1 ID2       # manual add; the next update removes it if BCMR-only
 ```
 
 ## Contributing

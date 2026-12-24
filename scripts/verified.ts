@@ -35,7 +35,7 @@ async function main() {
     tokens.set(found.id, { id: found.id, symbol: found.symbol, name: found.name });
     console.log(`Added ${found.symbol} (${found.name})`);
   }
-  writeFileSync(FILE, JSON.stringify({ tokens: [...tokens.values()] }, null, 2) + "\n");
+  writeFileSync(FILE, JSON.stringify({ ...JSON.parse(readFileSync(FILE, "utf8")), tokens: [...tokens.values()] }, null, 2) + "\n");
 }
 
 main().catch((err: Error) => {

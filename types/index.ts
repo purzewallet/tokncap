@@ -22,6 +22,8 @@ export interface Token {
   tvlBch: number | null; // both sides of all Cauldron pools
   tvlUsd: number | null;
   firstPoolAt: number | null; // unix seconds
+  description: string | null;
+  links: { label: string; url: string }[]; // BCMR uris except the icon
   totalSupply: number | null; // no verified source yet
   circulatingSupply: number | null; // no verified source yet
   marketCapUsd: number | null;

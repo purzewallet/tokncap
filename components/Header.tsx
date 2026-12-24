@@ -64,7 +64,10 @@ export default function Header(props: {
           <Donate />
         </div>
         <div className="order-last flex w-full items-center justify-between gap-2 text-[11px] text-textMuted">
-          <RepoLink label="GitHub" className="flex items-center py-1" />
+          <span className="flex items-center gap-3">
+            <RepoLink label="GitHub" className="flex items-center py-1" />
+            <a href="/about" className="py-1 underline">About</a>
+          </span>
           <p>
           <span className={`mr-1 inline-block h-2 w-2 rounded-full ${props.stale ? "bg-down" : "bg-up"}`} />
           {props.updatedAt ? `${props.stale ? "Stale, last updated" : "Updated"} ${new Date(props.updatedAt).toLocaleTimeString()}` : "No data yet"}

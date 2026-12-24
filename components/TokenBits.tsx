@@ -32,8 +32,8 @@ export function TokenName({ token }: { token: Token }) {
     <a href={`/token?id=${token.id}`} target="_blank" rel="noopener" className="flex min-w-0 items-center gap-2 hover:underline">
       <Logo token={token} />
       <span className="min-w-0 text-left">
-        <span className="block max-w-[12rem] truncate font-semibold" title="Metadata: BCMR registry via Cauldron indexer">
-          {token.name ?? "Unnamed token"}
+        <span className="flex items-center font-semibold">
+          <span className="max-w-[12rem] truncate" title="Metadata: BCMR registry via Cauldron indexer">{token.name ?? "Unnamed token"}</span>
           <VerifiedBadge id={token.id} />
         </span>
         <span className="block text-xs text-textMuted" title={token.id}>

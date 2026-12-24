@@ -50,6 +50,11 @@ export function parseToken(raw: unknown, ipfsGateway: string, bchUsd: number | n
     tvlBch,
     tvlUsd: tvlBch === null || bchUsd === null ? null : tvlBch * bchUsd,
     firstPoolAt: firstPool,
+    description: text(bcmr.description, 2000),
+    links: Object.entries(uris).flatMap(([key, value]) => {
+      const url = key === "icon" || key === "image" ? null : safeUrl(value, ipfsGateway);
+      return url ? [{ label: key === "web" ? "website" : key.slice(0, 30), url }] : [];
+    }),
     totalSupply: null,
     circulatingSupply: null,
     marketCapUsd: null,

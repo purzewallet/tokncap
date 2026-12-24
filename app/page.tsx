@@ -10,9 +10,10 @@ import { useConfig } from "../components/Providers";
 import TimeframeTabs from "../components/TimeframeTabs";
 import TokenCards from "../components/TokenCard";
 import TokenTable from "../components/TokenTable";
+import { useVerified } from "../components/useVerified";
 import { loadMarket } from "../lib/api/merge";
 import { changeStats, volumeStats } from "../lib/stats";
-import { buildRows, filterRows, sortRows, type SortDirection, type SortKey } from "../lib/view";
+import { buildRows, filterByVerification, filterRows, sortRows, type SortDirection, type SortKey, type VerificationFilter } from "../lib/view";
 import type { Currency, Timeframe } from "../types";
 
 /** Computed in the browser: one request per token is far over a Cloudflare Function's limit. */
@@ -39,6 +40,8 @@ export default function Page() {
   const [minTvl, setMinTvl] = useState(config.minTVL);
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [page, setPage] = useState(1);
+  const [verification, setVerification] = useState<VerificationFilter>("all");
+  const verified = useVerified();
 
   const interval = config.refreshIntervalSeconds * 1000;
   const market = useQuery({
@@ -82,8 +85,8 @@ export default function Page() {
       featured: config.featuredTokens,
       hidden: config.showHiddenTokens ? [] : config.hiddenTokens,
     });
-    return sortRows(filtered, sort, direction);
-  }, [market.data, volume.data, changes.data, currency, timeframe, query, minTvl, featuredOnly, sort, direction, config]);
+    return sortRows(filterByVerification(filtered, verification, verified.data?.tokens), sort, direction);
+  }, [market.data, volume.data, changes.data, currency, timeframe, query, minTvl, featuredOnly, sort, direction, config, verification, verified.data]);
 
   const pages = Math.max(1, Math.ceil(rows.length / config.tokensPerPage));
   const current = Math.min(page, pages);
@@ -140,6 +143,15 @@ export default function Page() {
           <TimeframeTabs options={config.timeframes as Timeframe[]} value={timeframe} onChange={reset(setTimeframe)} />
           {needsStats && changes.isLoading && <span className="text-textMuted">Calculating {timeframe} change…</span>}
           {failed && <span className="text-textMuted">Some values could not be loaded.</span>}
+          <select value={verification} onChange={(e) => reset(setVerification)(e.target.value as VerificationFilter)} disabled={!verified.data} aria-label="Verification filter" className="h-10 rounded-lg border border-border bg-card px-2 text-base md:text-sm">
+            <option value="all">All</option>
+            <option value="verified">Verified only</option>
+            <option value="unverified">Unverified only</option>
+          </select>
+          {verified.data?.generatedAt && (
+            <span className="text-xs text-textMuted">Verification list updated {new Date(verified.data.generatedAt).toLocaleString()}</span>
+          )}
+          {verified.isError && <span className="text-xs text-textMuted">Verification list could not be loaded.</span>}
           <div className="flex w-full items-center gap-2 md:ml-auto md:w-auto">
             <select value={sort} onChange={(e) => onSort(e.target.value as SortKey)} aria-label="Sort by" className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 text-base md:hidden">
               <option value="tvl">TVL</option>

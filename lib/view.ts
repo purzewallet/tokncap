@@ -58,6 +58,13 @@ export function filterRows(
   });
 }
 
+export type VerificationFilter = "all" | "verified" | "unverified";
+
+export function filterByVerification(rows: Row[], filter: VerificationFilter, verified: ReadonlyMap<string, unknown> | undefined) {
+  if (filter === "all" || !verified) return rows;
+  return rows.filter(({ token }) => verified.has(token.id) === (filter === "verified"));
+}
+
 /** Missing values stay at the bottom in both directions. */
 export function sortRows(rows: Row[], key: SortKey, direction: SortDirection): Row[] {
   const value = (r: Row) => (key === "name" ? (r.token.name ?? r.token.symbol) : r[key]);

@@ -11,7 +11,7 @@ export function parseVerified(body: unknown) {
   const tokens = new Map<string, VerifiedToken>();
   const problems: string[] = [];
   const list = isObject(body) && Array.isArray(body.tokens) ? body.tokens : null;
-  if (!list) return { tokens, problems: ['expected { "tokens": [] }'] };
+  if (!list) return { tokens, generatedAt: null, problems: ['expected { "tokens": [] }'] };
   list.forEach((t, i) => {
     const id = isObject(t) ? categoryId(t.id) : null;
     const symbol = isObject(t) ? text(t.symbol, 20) : null;
@@ -20,5 +20,6 @@ export function parseVerified(body: unknown) {
     else if (tokens.has(id)) problems.push(`entry ${i + 1}: duplicate id ${id}`);
     else tokens.set(id, { id, symbol, name });
   });
-  return { tokens, problems };
+  const generatedAt = isObject(body) ? text(body.generatedAt) : null;
+  return { tokens, generatedAt, problems };
 }

@@ -19,7 +19,8 @@ import RepoLink from "./RepoLink";
 import Transactions from "./Transactions";
 import ThemeToggle from "./ThemeToggle";
 import TimeframeTabs from "./TimeframeTabs";
-import { Actions, ChangeValue, Logo } from "./TokenBits";
+import TokenInfo from "./TokenInfo";
+import { ChangeValue, Logo } from "./TokenBits";
 
 const STEPS: [string, number][] = [["15 min", 900], ["1 hour", 3600], ["4 hours", 14_400], ["1 day", 86_400], ["1 week", 604_800]];
 
@@ -127,7 +128,8 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
       <section className="flex items-center gap-2">
         <Logo key={token.id} token={token} size={embed ? 32 : 36} />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-sm font-bold md:text-base">{token.name ?? "Unnamed token"}
+          <h1 className="flex items-center text-sm font-bold md:text-base">
+            <span className="truncate">{token.name ?? "Unnamed token"}</span>
             <VerifiedBadge id={token.id} />
           </h1>
           <p className="text-xs text-textMuted">{token.symbol ?? "?"}</p>
@@ -196,7 +198,11 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
         ))}
       </dl>
 
+      {!embed && <TokenInfo token={token} />}
+
       {!embed && <Transactions key={token.id} id={token.id} />}
+
+      {!embed && <a href="/about" className="block text-center text-xs text-textMuted underline">About {config.appName}</a>}
 
       {embed ? (
         <a href={page} target="_blank" rel="noopener" className="block text-right text-xs text-textMuted underline">
@@ -204,10 +210,6 @@ export default function TokenDetail({ embed = false }: { embed?: boolean }) {
         </a>
       ) : (
         <section className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <code className="min-w-0 truncate text-[11px] text-textMuted">{token.id}</code>
-            <Actions token={token} />
-          </div>
           <div className="flex gap-2">
             <button className={button} onClick={() => copy("Link", page)}><FontAwesomeIcon icon={faLink} className="mr-2" />{copied === "Link" ? "Link copied" : "Copy link"}</button>
             <button className={button} onClick={() => copy("Embed code", code)}><FontAwesomeIcon icon={faCode} className="mr-2" />{copied === "Embed code" ? "Embed code copied" : "Copy embed code"}</button>
