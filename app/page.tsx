@@ -1,0 +1,174 @@
+"use client";
+
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowDownUp, Star } from "lucide-react";
+import { useMemo, useState } from "react";
+import Header from "../components/Header";
+import { EmptyState, ErrorBanner, TableSkeleton } from "../components/LoadingStates";
+import { useConfig } from "../components/Providers";
+import TimeframeTabs from "../components/TimeframeTabs";
+import TokenCards from "../components/TokenCard";
+import TokenTable from "../components/TokenTable";
+import { loadMarket } from "../lib/api/merge";
+import { buildRows, filterRows, sortRows, type SortDirection, type SortKey } from "../lib/view";
+import type { Change, Currency, Timeframe } from "../types";
+
+interface Stats<T> {
+  value?: { values: Record<string, T>; failed: number; requested: number };
+  stale?: boolean;
+}
+
+async function getStats<T>(query: string): Promise<Stats<T>> {
+  const res = await fetch(`/api/stats?${query}`);
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body?.value) throw new Error(body?.error ?? `HTTP ${res.status}`);
+  return body;
+}
+
+export default function Page() {
+  const { config, problems } = useConfig();
+  const client = useQueryClient();
+  const [query, setQuery] = useState("");
+  const [currency, setCurrency] = useState<Currency>(config.defaultCurrency);
+  const [timeframe, setTimeframe] = useState<Timeframe>(config.defaultTimeframe);
+  const [sort, setSort] = useState<SortKey>(config.defaultSort as SortKey);
+  const [direction, setDirection] = useState<SortDirection>(config.defaultSortDirection as SortDirection);
+  const [minTvl, setMinTvl] = useState(config.minTVL);
+  const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [page, setPage] = useState(1);
+
+  const interval = config.refreshIntervalSeconds * 1000;
+  const market = useQuery({
+    queryKey: ["market"],
+    queryFn: () => loadMarket(config.ipfsGateway),
+    refetchInterval: interval,
+  });
+  const volume = useQuery({
+    queryKey: ["volume"],
+    queryFn: () => getStats<number | null>("metric=volume"),
+    refetchInterval: 300_000,
+    staleTime: 300_000,
+  });
+  const needsStats = timeframe !== "24h" && timeframe !== "7d";
+  const changes = useQuery({
+    queryKey: ["change", timeframe],
+    queryFn: () => getStats<Change | null>(`metric=change&timeframe=${timeframe}`),
+    enabled: needsStats,
+    refetchInterval: 300_000,
+    staleTime: 300_000,
+  });
+
+  const rows = useMemo(() => {
+    const all = buildRows(market.data?.tokens ?? [], {
+      currency,
+      timeframe,
+      bchUsd: market.data?.rate?.usd ?? null,
+      volumeBch: volume.data?.value?.values,
+      changes: changes.data?.value?.values,
+    });
+    const filtered = filterRows(all, {
+      query,
+      minTvlUsd: minTvl,
+      featuredOnly,
+      featured: config.featuredTokens,
+      hidden: config.showHiddenTokens ? [] : config.hiddenTokens,
+    });
+    return sortRows(filtered, sort, direction);
+  }, [market.data, volume.data, changes.data, currency, timeframe, query, minTvl, featuredOnly, sort, direction, config]);
+
+  const pages = Math.max(1, Math.ceil(rows.length / config.tokensPerPage));
+  const current = Math.min(page, pages);
+  const firstRank = (current - 1) * config.tokensPerPage + 1;
+  const visible = rows.slice(firstRank - 1, firstRank - 1 + config.tokensPerPage);
+
+  const onSort = (key: SortKey) => {
+    if (key === sort) setDirection(direction === "asc" ? "desc" : "asc");
+    else {
+      setSort(key);
+      setDirection(key === "name" ? "asc" : "desc");
+    }
+    setPage(1);
+  };
+  const reset = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setPage(1);
+  };
+  const refresh = async () => {
+    await client.fetchQuery({ queryKey: ["market"], queryFn: () => loadMarket(config.ipfsGateway, true), staleTime: 0 }).catch(() => {});
+    void client.invalidateQueries({ queryKey: ["spark"] });
+  };
+
+  const source = market.data?.sources;
+  const stale = Boolean(source?.cauldron.stale || (market.isError && market.data));
+  const list = { rows: visible, firstRank, currency, timeframe, volumeLoading: volume.isLoading };
+  const failed = [volume.data?.value?.failed, needsStats ? changes.data?.value?.failed : 0].some((n) => (n ?? 0) > 0);
+
+  return (
+    <>
+      <Header
+        query={query}
+        onQuery={reset(setQuery)}
+        currency={currency}
+        onCurrency={setCurrency}
+        onRefresh={refresh}
+        refreshing={market.isFetching}
+        updatedAt={source?.cauldron.updatedAt ?? null}
+        nextAt={market.dataUpdatedAt ? market.dataUpdatedAt + interval : null}
+        stale={stale}
+      />
+      <main className="mx-auto max-w-7xl space-y-3 p-4">
+        {config.demoMode && <ErrorBanner message="demoMode is not available yet. This is live data." />}
+        {problems.length > 0 && <ErrorBanner message={`config.json: ${problems.join("; ")}`} />}
+        {(market.isError || source?.cauldron.error) && (
+          <ErrorBanner message={`Cauldron: ${source?.cauldron.error ?? (market.error as Error).message}`} onRetry={refresh} />
+        )}
+        {source?.oracle.error && <ErrorBanner message={`BCH/USD oracle: ${source.oracle.error}`} onRetry={refresh} />}
+        {market.data?.rate?.stale && <ErrorBanner message="The BCH/USD rate is more than 2 hours old." />}
+        {volume.isError && <ErrorBanner message={`Volume unavailable: ${(volume.error as Error).message}`} onRetry={() => volume.refetch()} />}
+        {needsStats && changes.isError && <ErrorBanner message={`${timeframe} change unavailable: ${(changes.error as Error).message}`} onRetry={() => changes.refetch()} />}
+
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <TimeframeTabs options={config.timeframes as Timeframe[]} value={timeframe} onChange={reset(setTimeframe)} />
+          {needsStats && changes.isLoading && <span className="text-textMuted">Calculating {timeframe} change…</span>}
+          {failed && <span className="text-textMuted">Some values could not be loaded.</span>}
+          <label className="ml-auto flex items-center gap-1 text-textMuted">
+            Min TVL $
+            <input type="number" min={0} value={minTvl || ""} placeholder="0" onChange={(e) => reset(setMinTvl)(Math.max(0, Number(e.target.value)))} className="w-24 rounded-lg border border-border bg-card p-1.5 text-text" />
+          </label>
+          <button onClick={() => reset(setFeaturedOnly)(!featuredOnly)} aria-pressed={featuredOnly} className={`flex items-center gap-1 rounded-lg border px-3 py-1.5 ${featuredOnly ? "border-primary text-primary" : "border-border"}`}>
+            <Star size={14} /> Featured
+          </button>
+          <div className="flex gap-1 md:hidden">
+            <select value={sort} onChange={(e) => onSort(e.target.value as SortKey)} aria-label="Sort by" className="rounded-lg border border-border bg-card p-1.5">
+              <option value="tvl">TVL</option>
+              <option value="price">Price</option>
+              <option value="name">Name</option>
+              <option value="change">Change</option>
+              <option value="volume">Volume</option>
+              <option value="marketCap">Market cap</option>
+            </select>
+            <button onClick={() => onSort(sort)} aria-label={`Sort ${direction === "asc" ? "ascending" : "descending"}`} className="flex items-center gap-1 rounded-lg border border-border px-2">
+              <ArrowDownUp size={14} /> {direction}
+            </button>
+          </div>
+        </div>
+
+        {!market.data ? (
+          market.isError ? <EmptyState message="Market data could not be loaded." /> : <TableSkeleton />
+        ) : rows.length === 0 ? (
+          <EmptyState message={featuredOnly && config.featuredTokens.length === 0 ? "No featured tokens yet. Add category IDs to featuredTokens in config.json." : "No tokens match these filters."} />
+        ) : (
+          <>
+            <TokenTable {...list} sort={sort} direction={direction} onSort={onSort} />
+            <TokenCards {...list} />
+            <nav className="flex items-center justify-between text-sm">
+              <button disabled={current === 1} onClick={() => setPage(current - 1)} className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40">Previous</button>
+              <span className="text-textMuted">Page {current} of {pages} · {rows.length} tokens</span>
+              <button disabled={current === pages} onClick={() => setPage(current + 1)} className="rounded-lg border border-border px-3 py-1.5 disabled:opacity-40">Next</button>
+            </nav>
+          </>
+        )}
+      </main>
+    </>
+  );
+}

@@ -49,6 +49,27 @@ async function main() {
       return `${r.usd} at ${new Date(r.timestamp * 1000).toISOString()}`;
     });
   }
+  // Why do some "max" changes have no USD value?
+  await step("max USD gaps", async () => {
+    const s = await changeStats(tokens, "max", rate?.usd ?? null);
+    const months = new Map<string, [number, number]>();
+    const samples: number[] = [];
+    for (const t of tokens) {
+      if (s.values[t.id]?.bch == null || t.firstPoolAt === null) continue;
+      const month = new Date(t.firstPoolAt * 1000).toISOString().slice(0, 7);
+      const row = months.get(month) ?? [0, 0];
+      row[s.values[t.id]!.usd == null ? 1 : 0]++;
+      months.set(month, row);
+      if (s.values[t.id]!.usd == null && samples.length < 5) samples.push(t.firstPoolAt);
+    }
+    console.log("     first-pool month: with USD / without");
+    for (const [m, [a, b]] of [...months].sort()) console.log(`     ${m}: ${a} / ${b}`);
+    for (const at of samples) {
+      const res = await fetch(`https://indexer.riften.net/oracle/delphi/closest?timestamp=${at}`);
+      console.log(`     asked ${at}: HTTP ${res.status} ${(await res.text()).slice(0, 330)}`);
+    }
+    return "done";
+  });
   // Candidate backup rate source; only reported, not used by the app.
   try {
     const res = await fetch("https://bchexplorer.cash/api/v1/prices", {

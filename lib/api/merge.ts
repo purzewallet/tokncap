@@ -31,6 +31,8 @@ const status = <T>(r: PromiseSettledResult<Cached<T>>): SourceStatus =>
 
 /** Throws only when there is no token data at all (first load with Cauldron down). */
 export async function loadMarket(ipfsGateway: string, force = false, opts?: HttpOptions): Promise<MarketSnapshot> {
+  // A manual refresh also bypasses the browser's 60-second HTTP cache.
+  if (force && !opts) opts = { fetchImpl: (url, init) => fetch(url, { ...init, cache: "no-store" }) };
   const [list, rate] = await Promise.allSettled([
     listCache("list", () => fetchTokenList(opts), force),
     rateCache("rate", () => fetchBchUsd(opts), force),

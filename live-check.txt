@@ -1,31 +1,80 @@
 
-> tokncap@0.2.1 check:live
+> tokncap@0.3.0 check:live
 > tsx scripts/check-live.ts
 
-OK   tokens: 390, rejected 0, BCH/USD 182.81
+OK   tokens: 390, rejected 0, BCH/USD 182.98
      no decimals 27, no name 1, no icon 36
 ┌─────────┬────────┬────────────────┬────────┬────────┐
 │ (index) │ symbol │ priceUsd       │ tvlUsd │ chg24h │
 ├─────────┼────────┼────────────────┼────────┼────────┤
-│ 0       │ 'RES'  │ 1.23061975309  │ 336144 │ 0.14   │
-│ 1       │ 'PUSD' │ 1.003041607605 │ 178930 │ 0.53   │
-│ 2       │ 'NWB'  │ 0.000140299695 │ 138953 │ -0.91  │
-│ 3       │ 'OLA'  │ 0.000094925333 │ 41730  │ -0.91  │
-│ 4       │ 'LIFT' │ 0.009235917177 │ 33190  │ -0.85  │
+│ 0       │ 'RES'  │ 1.231764139929 │ 336457 │ 0.39   │
+│ 1       │ 'PUSD' │ 1.003974363325 │ 179096 │ 0.78   │
+│ 2       │ 'NWB'  │ 0.000140430164 │ 139082 │ -0.66  │
+│ 3       │ 'OLA'  │ 0.000095013607 │ 41768  │ -0.66  │
+│ 4       │ 'LIFT' │ 0.009244505908 │ 33220  │ -0.6   │
 └─────────┴────────┴────────────────┴────────┴────────┘
-OK   candles 12h: 48 candles, 20 with no trades (213 ms)
-OK   candles 24h: 96 candles, 50 with no trades (521 ms)
-OK   candles 3d: 72 candles, 3 with no trades (574 ms)
-OK   candles 7d: 168 candles, 28 with no trades (645 ms)
-OK   candles 1y: 77 candles, 0 with no trades (307 ms)
-OK   candles max: 459 candles, 39 with no trades (1046 ms)
-OK   24h volume, all tokens: 390/390 (14722 ms)
-OK   change 3d, all tokens: 355 values, 355 in USD, 2 failed (15619 ms)
-OK   change max, all tokens: 362 values, 166 in USD, 1 failed (22861 ms)
-OK   BCH/USD 1d ago: 184.75 at 2026-12-22T23:57:48.000Z (371 ms)
-OK   BCH/USD 30d ago: 199.86 at 2026-11-23T23:53:59.000Z (363 ms)
-OK   BCH/USD 180d ago: 196.58 at 2026-06-27T00:00:01.000Z (506 ms)
-OK   BCH/USD 365d ago: 569.18 at 2025-12-23T23:57:31.000Z (516 ms)
+OK   candles 12h: 48 candles, 24 with no trades (395 ms)
+OK   candles 24h: 96 candles, 52 with no trades (527 ms)
+OK   candles 3d: 72 candles, 9 with no trades (540 ms)
+OK   candles 7d: 168 candles, 31 with no trades (457 ms)
+OK   candles 1y: 77 candles, 0 with no trades (633 ms)
+OK   candles max: 459 candles, 39 with no trades (730 ms)
+OK   24h volume, all tokens: 390/390 (13446 ms)
+OK   change 3d, all tokens: 355 values, 355 in USD, 2 failed (14931 ms)
+OK   change max, all tokens: 363 values, 167 in USD, 0 failed (19320 ms)
+OK   BCH/USD 1d ago: 184.19 at 2026-12-23T00:07:48.000Z (370 ms)
+OK   BCH/USD 30d ago: 200.05 at 2026-11-24T00:04:59.000Z (182 ms)
+OK   BCH/USD 180d ago: 197.2 at 2026-06-27T00:10:01.000Z (263 ms)
+OK   BCH/USD 365d ago: 569.18 at 2025-12-23T23:57:31.000Z (335 ms)
 FAIL BCH/USD 730d ago: Oracle: no BCH/USD price
+     first-pool month: with USD / without
+     2023-07: 0 / 1
+     2023-08: 0 / 3
+     2023-09: 0 / 8
+     2023-10: 0 / 3
+     2023-11: 0 / 2
+     2023-12: 0 / 1
+     2024-01: 0 / 3
+     2024-02: 0 / 14
+     2024-03: 0 / 24
+     2024-04: 0 / 12
+     2024-05: 0 / 10
+     2024-06: 0 / 3
+     2024-07: 0 / 7
+     2024-08: 0 / 5
+     2024-09: 0 / 19
+     2024-10: 0 / 8
+     2024-11: 0 / 29
+     2024-12: 0 / 8
+     2025-01: 0 / 2
+     2025-02: 0 / 12
+     2025-03: 0 / 4
+     2025-04: 0 / 9
+     2025-05: 17 / 6
+     2025-06: 7 / 0
+     2025-07: 10 / 0
+     2025-08: 13 / 0
+     2025-09: 3 / 0
+     2025-10: 2 / 0
+     2025-11: 5 / 0
+     2025-12: 5 / 0
+     2026-01: 5 / 0
+     2026-02: 1 / 0
+     2026-03: 5 / 0
+     2026-04: 9 / 3
+     2026-05: 3 / 0
+     2026-06: 2 / 0
+     2026-07: 2 / 0
+     2026-08: 4 / 0
+     2026-09: 12 / 0
+     2026-10: 10 / 0
+     2026-11: 8 / 0
+     2026-12: 44 / 0
+     asked 1777463264: HTTP 200 {"blockhash":"0000000000000000002843ec4c1b516cd8d2a7239b04865f17cf848713e0e3e5","oracle_price":0,"oracle_sequence":1631824,"oracle_timestamp":1776990042,"token_id":"d0d46f5cbd82188acede0d3e49c75700c19cb8331a30101f0bb6a260066ac972","txid":"83a3a69244173ab8c0a784ec61a5f28baf96eb4e52c2ab78df2a22c471b137c3"}
+     asked 1741000106: HTTP 200 null
+     asked 1740752773: HTTP 200 null
+     asked 1698907381: HTTP 200 null
+     asked 1739544248: HTTP 200 null
+OK   max USD gaps: done (2403 ms)
 INFO bchexplorer: The operation was aborted due to timeout
-OK   Guanaco: 34 tokens (1126 ms)
+OK   Guanaco: 34 tokens (1062 ms)

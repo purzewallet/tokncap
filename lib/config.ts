@@ -18,6 +18,7 @@ export function parseConfig(raw: unknown): { config: AppConfig; problems: string
   const out = config as unknown as Record<string, unknown>;
 
   const rules: Record<string, (v: unknown) => boolean> = {
+    logoUrl: (v) => typeof v === "string" && (/^\/(?!\/)/.test(v) || v.startsWith("https://")),
     appName: (v) => typeof v === "string" && v.trim() !== "",
     defaultTheme: (v) => v === "dark" || v === "light",
     defaultCurrency: (v) => v === "USD" || v === "BCH",

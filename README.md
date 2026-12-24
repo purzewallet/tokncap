@@ -1,15 +1,15 @@
-# ToknCap (Phase 2: data layer)
+# ToknCap (Phase 3: dashboard)
 
-No UI yet. Full documentation comes in Phase 5.
+The token page and charts come in Phase 4. Full documentation comes in Phase 5.
 
 ## Test in GitHub Codespaces
-    unzip tokncap-phase2.zip && cd tokncap
+    unzip -o tokncap-phase3.zip && cd tokncap
     npm install
     npm run typecheck
     npm test                                 # offline, fixtures from real responses
     npm run check:live | tee live-check.txt  # real APIs, takes a few minutes
 
-To try the cached route: `npm run dev`, then open `/api/stats?metric=volume` on port 3000.
+Run the dashboard: `npm run dev`, then open port 3000. Production: `npm run build && npm start`.
 
 ## Layout
 - `lib/api/`      Cauldron, BCH/USD and Guanaco clients, token merge
@@ -19,7 +19,8 @@ To try the cached route: `npm run dev`, then open `/api/stats?metric=volume` on 
 
 ## Config notes
 - `hiddenTokens` hides category IDs; delete an ID to show it again.
-- `ipfsGateway` (new) is used for `ipfs://` logos.
+- `ipfsGateway` is used for `ipfs://` token logos.
+- `logoUrl` sets the header logo. The browser tab icon is `app/icon.svg`.
 
 ## Known limits
 - Supply and market cap are N/A until a supply source is verified.

@@ -1,5 +1,6 @@
 {
   "appName": "ToknCap",
+  "logoUrl": "/logo.svg",
   "defaultTheme": "dark",
   "defaultCurrency": "USD",
   "refreshIntervalSeconds": 30,
