@@ -12,7 +12,8 @@ export function ThemeProvider({ config, children }: { config: AppConfig; childre
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(THEME_KEY);
+      // ?theme= (used by embeds) wins over the saved choice and is not saved.
+      const saved = new URLSearchParams(window.location.search).get("theme") ?? localStorage.getItem(THEME_KEY);
       if (saved === "dark" || saved === "light") setTheme(saved);
     } catch {
       // Storage can be blocked; the default theme still works.

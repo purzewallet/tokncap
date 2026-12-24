@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { formatAmount, formatPrice, NA } from "../lib/format";
 import type { Row, SortDirection, SortKey } from "../lib/view";
 import type { Currency, Timeframe } from "../types";
@@ -26,7 +27,7 @@ export default function TokenTable({
     <th className={`p-3 ${align}`} aria-sort={sort === key ? (direction === "asc" ? "ascending" : "descending") : "none"}>
       <button onClick={() => onSort(key)} className="inline-flex items-center gap-1 whitespace-nowrap">
         {label}
-        {sort === key && (direction === "asc" ? <ArrowUp size={12} /> : <ArrowDown size={12} />)}
+        {sort === key && (direction === "asc" ? <FontAwesomeIcon icon={faArrowUp} /> : <FontAwesomeIcon icon={faArrowDown} />)}
       </button>
     </th>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDownUp, Star } from "lucide-react";
+import { faArrowDownWideShort, faArrowUpShortWide, faStar } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useMemo, useState } from "react";
 import Header from "../components/Header";
 import { EmptyState, ErrorBanner, TableSkeleton } from "../components/LoadingStates";
@@ -144,7 +145,7 @@ export default function Page() {
             <input type="number" min={0} value={minTvl || ""} placeholder="0" onChange={(e) => reset(setMinTvl)(Math.max(0, Number(e.target.value)))} className="w-24 rounded-lg border border-border bg-card p-1.5 text-text" />
           </label>
           <button onClick={() => reset(setFeaturedOnly)(!featuredOnly)} aria-pressed={featuredOnly} className={`flex items-center gap-1 rounded-lg border px-3 py-1.5 ${featuredOnly ? "border-primary text-primary" : "border-border"}`}>
-            <Star size={14} /> Featured
+            <FontAwesomeIcon icon={faStar} /> Featured
           </button>
           <div className="flex gap-1 md:hidden">
             <select value={sort} onChange={(e) => onSort(e.target.value as SortKey)} aria-label="Sort by" className="rounded-lg border border-border bg-card p-1.5">
@@ -156,7 +157,7 @@ export default function Page() {
               <option value="marketCap">Market cap</option>
             </select>
             <button onClick={() => onSort(sort)} aria-label={`Sort ${direction === "asc" ? "ascending" : "descending"}`} className="flex items-center gap-1 rounded-lg border border-border px-2">
-              <ArrowDownUp size={14} /> {direction}
+              <FontAwesomeIcon icon={direction === "asc" ? faArrowUpShortWide : faArrowDownWideShort} /> {direction}
             </button>
           </div>
         </div>

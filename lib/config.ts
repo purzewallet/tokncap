@@ -34,6 +34,11 @@ export function parseConfig(raw: unknown): { config: AppConfig; problems: string
     enableSearch: (v) => typeof v === "boolean",
     demoMode: (v) => typeof v === "boolean",
     chartLibrary: (v) => v === "lightweight-charts",
+    defaultExplorer: (v) => typeof v === "string",
+    explorers: (v) =>
+      Array.isArray(v) &&
+      v.length > 0 &&
+      v.every((e) => isObject(e) && typeof e.id === "string" && typeof e.name === "string" && typeof e.txUrl === "string" && e.txUrl.startsWith("https://") && e.txUrl.includes("{txid}")),
     ipfsGateway: (v) => typeof v === "string" && v.startsWith("https://"),
   };
   for (const [key, valid] of Object.entries(rules)) {

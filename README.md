@@ -17,7 +17,12 @@ Run the dashboard: `npm run dev`, then open port 3000. Production: `npm run buil
 - `app/api/stats` cached route (5 minutes)
 - `lib/config.ts` config validation; settings in `public/config.json`
 
+## Token pages and embeds
+- `/token?id=<category>`: shareable detail page. Optional: `currency=BCH`, `tf=7d`, `theme=light`.
+- `/embed?id=<category>`: compact card for an iframe, same options.
+
 ## Config notes
+- `explorers` lists block explorers (`{txid}` in `txUrl` is replaced); `defaultExplorer` picks one by `id`.
 - `hiddenTokens` hides category IDs; delete an ID to show it again.
 - `ipfsGateway` is used for `ipfs://` token logos.
 - `logoUrl` sets the header logo. The browser tab icon is `app/icon.svg`.

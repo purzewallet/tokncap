@@ -17,7 +17,13 @@
   "enableSearch": true,
   "demoMode": false,
   "chartLibrary": "lightweight-charts",
-  "ipfsGateway": "https://ipfs.io/ipfs/",
+  "defaultExplorer": "toknsight",
+  "explorers": [
+    { "id": "toknsight", "name": "ToknSight", "txUrl": "https://toknsight.pages.dev/tx/{txid}" },
+    { "id": "blockchair", "name": "Blockchair", "txUrl": "https://blockchair.com/bitcoin-cash/transaction/{txid}" },
+    { "id": "3xpl", "name": "3xpl", "txUrl": "https://3xpl.com/bitcoin-cash/transaction/{txid}" }
+  ],
+  "ipfsGateway": "https://ipfs.filebase.io/ipfs/",
   "colors": {
     "dark": {
       "background": "#0A0A0F", "surface": "#12101C", "card": "#1A1728",

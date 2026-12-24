@@ -1,6 +1,7 @@
 "use client";
 
-import { RefreshCw, Search } from "lucide-react";
+import { faMagnifyingGlass, faRotate } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import type { Currency } from "../types";
 import { useConfig } from "./Providers";
@@ -35,7 +36,7 @@ export default function Header(props: {
         </h1>
         {config.enableSearch && (
           <label className="order-last flex w-full items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 md:order-none md:w-80">
-            <Search size={16} className="text-textMuted" />
+            <FontAwesomeIcon icon={faMagnifyingGlass} className="text-textMuted" />
             <input
               value={props.query}
               onChange={(e) => props.onQuery(e.target.value)}
@@ -55,7 +56,7 @@ export default function Header(props: {
             <option>BCH</option>
           </select>
           <button onClick={props.onRefresh} aria-label="Refresh" className="rounded-lg border border-border p-2">
-            <RefreshCw size={16} className={props.refreshing ? "animate-spin" : ""} />
+            <FontAwesomeIcon icon={faRotate} fixedWidth spin={props.refreshing} />
           </button>
           <ThemeToggle />
         </div>

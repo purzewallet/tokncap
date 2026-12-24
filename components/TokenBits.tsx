@@ -1,20 +1,26 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { faArrowUpRightFromSquare, faCaretDown, faCaretUp, faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useRef, useState } from "react";
 import { fetchCandles } from "../lib/api/cauldron";
 import { formatPercent, shortId } from "../lib/format";
+import { iconSources } from "../lib/ipfs";
+import { useConfig } from "./Providers";
 import type { Timeframe, Token } from "../types";
 
-export function Logo({ token }: { token: Token }) {
-  const [broken, setBroken] = useState(false);
-  if (token.iconUrl && !broken) {
+export function Logo({ token, size = 32 }: { token: Token; size?: number }) {
+  const { config } = useConfig();
+  const sources = iconSources(token.iconUrl, config.ipfsGateway);
+  const [failed, setFailed] = useState(0); // how many sources did not load
+  const box = { width: size, height: size };
+  if (failed < sources.length) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={token.iconUrl} alt="" width={32} height={32} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="h-8 w-8 shrink-0 rounded-full object-cover" />;
+    return <img key={sources[failed]} src={sources[failed]} alt="" style={box} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed((n) => n + 1)} className="shrink-0 rounded-full object-cover" />;
   }
   return (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-background">
+    <span style={box} className="flex shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-background">
       {(token.symbol ?? token.id).slice(0, 2).toUpperCase()}
     </span>
   );
@@ -22,7 +28,7 @@ export function Logo({ token }: { token: Token }) {
 
 export function TokenName({ token }: { token: Token }) {
   return (
-    <span className="flex min-w-0 items-center gap-2">
+    <a href={`/token?id=${token.id}`} target="_blank" rel="noopener" className="flex min-w-0 items-center gap-2 hover:underline">
       <Logo token={token} />
       <span className="min-w-0 text-left">
         <span className="block max-w-[12rem] truncate font-semibold" title="Metadata: BCMR registry via Cauldron indexer">
@@ -32,7 +38,7 @@ export function TokenName({ token }: { token: Token }) {
           {token.symbol ?? "?"} · {shortId(token.id)}
         </span>
       </span>
-    </span>
+    </a>
   );
 }
 
@@ -40,6 +46,7 @@ export function ChangeValue({ value }: { value: number | null }) {
   const color = value === null || value === 0 ? "text-textMuted" : value > 0 ? "text-up" : "text-down";
   return (
     <span className={color} title={value === null ? "No price or exchange rate for the start of this period" : "Cauldron"}>
+      {value !== null && value !== 0 && <FontAwesomeIcon icon={value > 0 ? faCaretUp : faCaretDown} className="mr-1" />}
       {formatPercent(value)}
     </span>
   );
@@ -55,11 +62,11 @@ export function Actions({ token }: { token: Token }) {
   return (
     <span className="inline-flex gap-1">
       <button onClick={copy} aria-label="Copy category ID" title="Copy category ID" className="rounded-md border border-border p-1.5">
-        {copied ? <Check size={14} /> : <Copy size={14} />}
+        <FontAwesomeIcon icon={copied ? faCheck : faCopy} fixedWidth />
       </button>
       {token.websiteUrl && (
         <a href={token.websiteUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="Token website" title={token.websiteUrl} className="rounded-md border border-border p-1.5">
-          <ExternalLink size={14} />
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} fixedWidth />
         </a>
       )}
     </span>

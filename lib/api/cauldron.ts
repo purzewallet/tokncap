@@ -141,9 +141,10 @@ export async function fetchCandles(
   tf: Timeframe,
   opts?: HttpOptions,
   now = Math.floor(Date.now() / 1000),
+  step?: number,
 ): Promise<Candle[]> {
   const range = candleRange(tf, token.firstPoolAt, now);
   if (token.decimals === null || range === null) return [];
-  const url = `${INDEXER}/cauldron/price/${token.id}/candlesticks?start=${range.start}&end=${range.end}&stepsize=${range.step}`;
+  const url = `${INDEXER}/cauldron/price/${token.id}/candlesticks?start=${range.start}&end=${range.end}&stepsize=${step ?? range.step}`;
   return parseCandles(await getJson("Cauldron", url, opts), token.decimals);
 }

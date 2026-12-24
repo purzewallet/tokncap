@@ -1,10 +1,13 @@
 "use client";
 
+import { config as fontAwesome } from "@fortawesome/fontawesome-svg-core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ThemeProvider } from "../context/ThemeContext";
 import { parseConfig, type AppConfig } from "../lib/config";
 import { TableSkeleton } from "./LoadingStates";
+
+fontAwesome.autoAddCss = false;
 
 const ConfigContext = createContext<{ config: AppConfig; problems: string[] } | null>(null);
 
