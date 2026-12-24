@@ -10,8 +10,12 @@ import "./globals.css";
 
 fontAwesome.autoAddCss = false; // the CSS is imported above
 
-export const metadata: Metadata = { title: config.appName, description: "BCH CashTokens market data" };
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const metadata: Metadata = { title: config.appName, description: "BCH CashTokens market data",
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: config.appName },
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0A0A0F" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const { config: cfg } = parseConfig(config);
